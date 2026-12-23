@@ -163,6 +163,7 @@ dialog{border:2px solid var(--ink);border-radius:var(--radius);padding:var(--sp-
   .lectura,.guia-texto{padding:var(--sp-5) var(--sp-4) var(--sp-7)}.tipo,.portada,.dos{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:767px){
+  .barra nav{gap:0}.barra nav a{padding:0 clamp(4px,1.6vw,8px)}
   .largo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.corto{display:inline}.servicios .boton,.interruptor{min-width:var(--toque);padding:0 var(--sp-2)}.portada h2{font-size:var(--fs-h1)}
   .taller{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
   .taller .zona{display:none}[data-zona=piezas] .piezas,[data-zona=programa] .programa,[data-zona=resultado] .resultado{display:flex}

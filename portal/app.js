@@ -123,8 +123,9 @@ async function baseDatos(base, op) {
   if (!E.servidor && !avisado) { avisado = true; linea(t('En la web guardo la base de datos dentro de este navegador. Para usar un archivo SQLite real, descarga el portal.'), 'suave'); }
   if (!motores.has(base)) motores.set(base, new MotorMemoria({ inicial: memo.leer(`bd:${base}`), guardar: x => memo.poner(`bd:${base}`, x) })); return motores.get(base).ejecutar(op);
 }
-async function conocerServidor() { try { const r = await fetch('../api/estado'); if (!r.ok) throw 0; E.servidor = await r.json(); if (!E.servidor.token) throw 0; } catch { E.servidor = null; } pintarServidor(); }
-function pintarServidor() { $('interruptor').hidden = !E.servidor; const l = Boolean(E.servidor?.ia?.lista); $('luz-ia').classList.toggle('si', l); $('texto-ia').textContent = t(l ? 'IA conectada' : 'Conectar IA'); }
+// Solo el portal local vive en /portal/; la página pública no tiene servidor.
+async function conocerServidor() { try { if (!location.pathname.startsWith('/portal/')) throw 0; const r = await fetch('../api/estado'); if (!r.ok) throw 0; E.servidor = await r.json(); if (!E.servidor.token) throw 0; } catch { E.servidor = null; } pintarServidor(); }
+function pintarServidor() { $('ia-corto').textContent = en ? 'AI' : 'IA'; $('interruptor').hidden = !E.servidor; const l = Boolean(E.servidor?.ia?.lista); $('luz-ia').classList.toggle('si', l); $('texto-ia').textContent = t(l ? 'IA conectada' : 'Conectar IA'); }
 $('interruptor').onclick = async () => { memo.poner('codigo', editor.valor); try { await api('apagar', {}); } catch { /* se apaga antes de contestar */ } detener(true); $('interruptor').setAttribute('aria-checked', 'false'); $('texto-interruptor').textContent = t('Apagado'); $('apagado').hidden = false; $('principal').inert = document.querySelector('.barra').inert = true; $('apagado').tabIndex = -1; $('apagado').focus(); setTimeout(volver, 2000); };
 async function volver() { try { const r = await fetch('../api/estado', { cache: 'no-store' }); if (r.ok) return location.reload(); } catch { /* sigue apagado */ } setTimeout(volver, 2000); }
 $('abrir-ia').onclick = () => {

@@ -74,7 +74,7 @@ export class Bloques {
     const ol = this.el('ol', 'hilo'); ol.lista = cuerpo;
     cuerpo.forEach((n, i) => {
       const id = `${ruta}.${i}`, li = this.el('li'), f = forma(n), k = cat(n); li.style.setProperty('--cat', `var(--c-${k})`); li.dataset.id = id; li.dataset.lin = n.lin; this.nodos.set(id, { n, cuerpo, i });
-      const nudo = this.el('button', 'nudo'); nudo.type = 'button'; nudo.draggable = true; const nom = f.cab.filter(x => typeof x === 'string').join(' ').trim() || 'bloque'; nudo.setAttribute('aria-label', `Elegir: ${nom}, línea ${n.lin}. Flechas para mover, Suprimir para borrar.`); nudo.title = t('Arrástrame');
+      const nudo = this.el('button', 'nudo'); nudo.type = 'button'; nudo.draggable = true; const nom = f.cab.filter(x => typeof x === 'string').join(' ').trim() || 'bloque'; nudo.setAttribute('aria-label', `${t('Elegir')}: ${nom}, ${t('línea')} ${n.lin}. ${t('Flechas para mover, Suprimir para borrar.')}`); nudo.title = t('Arrástrame');
       nudo.onclick = () => this.elegir(id); nudo.ondragstart = e => { this.arrastra = { id }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', aEne([n])); }; nudo.ondragend = () => { this.arrastra = null; this.limpiarLugar(); };
       nudo.onkeydown = e => { const m = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (m) { e.preventDefault(); this.elegido = id; this.mover(m); } if (e.key === 'Delete') { e.preventDefault(); this.elegido = id; this.borrar(); } };
       const b = this.el('div', `bloque${n.k === 'Comentario' ? ' nota' : ''}`); b.append(this.cabeza(f.cab, id));
