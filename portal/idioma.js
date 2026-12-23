@@ -6,6 +6,7 @@ export const en = IDIOMA === 'en';
 export function cambiarIdioma() { try { localStorage.setItem('ene:idioma', en ? 'es' : 'en'); } catch { /* sin almacenamiento: se usa la dirección */ } const u = new URL(location.href); u.searchParams.set('idioma', en ? 'es' : 'en'); location.replace(u); }
 
 export const EN = {
+  Elegir: 'Select', 'Flechas para mover, Suprimir para borrar.': 'Arrow keys to move, Delete to remove.',
   Comienzo: 'Start', Fin: 'End', 'Fin: todo se ejecutó': 'End: everything ran', 'Trae una pieza aquí': 'Bring a piece here', 'Arrástrame': 'Drag me', 'Arrastra piezas al hilo, o toca una para agregarla. Toca un nudo para mover o borrar.': 'Drag pieces onto the thread, or tap one to add it. Tap a knot to move or delete it.', Subir: 'Move up', Bajar: 'Move down', Duplicar: 'Duplicate',
   'Eñe · programa en español': 'Eñe · code in Spanish', 'Ir al contenido': 'Skip to content', Secciones: 'Sections', Inicio: 'Home', Taller: 'Workshop', Misiones: 'Missions', Ejemplos: 'Examples', 'Guía': 'Guide', Descargar: 'Download',
   'Conectar IA': 'Connect AI', 'IA conectada': 'AI connected', Encendido: 'On', Apagado: 'Off', 'Apagar el portal': 'Turn the portal off',
