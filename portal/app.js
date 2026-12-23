@@ -10,7 +10,9 @@ import { RUTAS, MISIONES, evaluar } from './misiones.js';
 import { idea, ejemploCercano } from './ideas.js';
 import { piezas } from './piezas.js';
 import { crearMarco } from './aislar.js';
-import { pintarGuia, pintarInicio, esc } from './guia.js';
+import { pintarGuia, pintarInicio, REPO } from './guia.js';
+import { montarNavegacion, SECCIONES } from './navegacion.js';
+import { pintarAdministrar } from './administrar.js';
 import { en, t, cambiarIdioma, traducirPagina, TIPOS_EN, MISIONES_EN } from './idioma.js';
 
 const $ = id => document.getElementById(id);
@@ -125,8 +127,10 @@ async function baseDatos(base, op) {
 }
 // Solo el portal local vive en /portal/; la página pública no tiene servidor.
 async function conocerServidor() { try { if (!location.pathname.startsWith('/portal/')) throw 0; const r = await fetch('../api/estado'); if (!r.ok) throw 0; E.servidor = await r.json(); if (!E.servidor.token) throw 0; } catch { E.servidor = null; } pintarServidor(); }
-function pintarServidor() { $('ia-corto').textContent = en ? 'AI' : 'IA'; $('interruptor').hidden = !E.servidor; const l = Boolean(E.servidor?.ia?.lista); $('luz-ia').classList.toggle('si', l); $('texto-ia').textContent = t(l ? 'IA conectada' : 'Conectar IA'); }
-$('interruptor').onclick = async () => { memo.poner('codigo', editor.valor); try { await api('apagar', {}); } catch { /* se apaga antes de contestar */ } detener(true); $('interruptor').setAttribute('aria-checked', 'false'); $('texto-interruptor').textContent = t('Apagado'); $('apagado').hidden = false; $('principal').inert = document.querySelector('.barra').inert = true; $('apagado').tabIndex = -1; $('apagado').focus(); setTimeout(volver, 2000); };
+function pintarServidor() { $('ia-corto').textContent = en ? 'AI' : 'IA'; $('interruptor').hidden = !E.servidor; const l = Boolean(E.servidor?.ia?.lista); $('luz-ia').classList.toggle('si', l); $('texto-ia').textContent = t(l ? 'IA conectada' : 'Conectar IA'); if (!$('vista-administrar').hidden) administrar(); }
+const administrar = () => pintarAdministrar($('vista-administrar'), { servidor: E.servidor, alConectar: () => $('abrir-ia').click(), alApagar: apagarPortal });
+const apagarPortal = async () => { memo.poner('codigo', editor.valor); try { await api('apagar', {}); } catch { /* se apaga antes de contestar */ } detener(true); $('interruptor').setAttribute('aria-checked', 'false'); $('texto-interruptor').textContent = t('Apagado'); $('apagado').hidden = false; document.querySelector('.armazon').inert = document.querySelector('.barra').inert = $('barra-movil').inert = true; $('apagado').tabIndex = -1; $('apagado').focus(); setTimeout(volver, 2000); };
+$('interruptor').onclick = apagarPortal;
 async function volver() { try { const r = await fetch('../api/estado', { cache: 'no-store' }); if (r.ok) return location.reload(); } catch { /* sigue apagado */ } setTimeout(volver, 2000); }
 $('abrir-ia').onclick = () => {
   const s = E.servidor; if (!s) { $('form-ia').replaceChildren(el('h2', { id: 'titulo-ia', textContent: t('Conectar IA') }), el('p', { textContent: SIN_IA() }), el('div', { className: 'acciones' }, el('button', { className: 'boton', textContent: t('Cerrar') }), el('a', { className: 'boton primario', href: $('descargar').href, target: '_blank', rel: 'noopener', textContent: t('Descargar') }))); return $('dialogo-ia').showModal(); }
@@ -233,23 +237,24 @@ function pintarEjemplos() {
 }
 
 /* ---------- navegación ---------- */
-const VISTAS = ['inicio', 'taller', 'misiones', 'ejemplos', 'guia']; let portada = null, guiaLista = false;
+const VISTAS = SECCIONES.map(s => s.ruta), seguir = montarNavegacion({ memo, repo: REPO }); let portada = null, guiaLista = false;
 function zona(z) { document.body.dataset.zona = z; document.querySelectorAll('.zonas-movil button').forEach(b => b.setAttribute('aria-pressed', b.dataset.zona === z)); }
 document.querySelectorAll('.zonas-movil button').forEach(b => { b.onclick = () => zona(b.dataset.zona); });
 function ir() {
   let h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('codigo=')) { let c = null; try { c = b64.de(h.slice(7)); } catch { /* enlace incompleto */ } history.replaceState(null, '', '#taller'); if (c !== null) cargar(c, { nota: t('Este programa vino en un enlace. Léelo antes de ejecutarlo.') }); h = 'taller'; }
   const [v0, sub] = h.split('/'), v = VISTAS.includes(v0) ? v0 : E.servidor ? 'taller' : 'inicio';
-  VISTAS.forEach(x => { $(`vista-${x}`).hidden = x !== v; }); document.querySelectorAll('[data-ir]').forEach(a => { if (a.dataset.ir === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  VISTAS.forEach(x => { $(`vista-${x}`).hidden = x !== v; }); seguir(v);
   document.body.dataset.vista = v;
   if (v === 'inicio' && !portada) { portada = pintarInicio($('vista-inicio'), E.tipos); $('viaje-ejecutar').onclick = () => { cargar(portada.codigo()); correr(false); }; }
   if (v !== 'inicio') portada?.parar();
-  if (v === 'misiones') pintarMisiones(); if (v === 'ejemplos') pintarEjemplos(); if (v === 'guia' && !guiaLista) { guiaLista = true; pintarGuia($('vista-guia')); }
-  if (v === 'guia' && sub) document.getElementById(`g-${sub}`)?.scrollIntoView(); else scrollTo(0, 0);
+  if (v === 'misiones') pintarMisiones(); if (v === 'ejemplos') pintarEjemplos(); if (v === 'administrar') administrar(); if (v === 'guia' && !guiaLista) { guiaLista = pintarGuia($('vista-guia')); }
+  if (v === 'guia' && sub) guiaLista(sub);
+  if (v === 'guia' && sub) document.getElementById(`g-${sub}`)?.scrollIntoView(); else $('principal').scrollTop = 0;
 }
 addEventListener('hashchange', ir);
 $('principal').addEventListener('click', e => { const p = e.target.closest('[data-probar]'), j = e.target.closest('[data-ejemplo]'); if (p) cargar(p.dataset.probar.trimEnd() + '\n'); if (j) abrirEjemplo(j.dataset.ejemplo); });
-document.querySelector('.saltar').onclick = e => { e.preventDefault(); const p = $('principal'); p.tabIndex = -1; p.focus(); };
+document.querySelector('.saltar').onclick = e => { e.preventDefault(); $('principal').focus(); };
 document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !$('vista-taller').hidden) { e.preventDefault(); correr(false); } if (e.key === 'Escape') { if (!menu.hidden) { verMenu(false); $('boton-menu').focus(); } piezasAbiertas(false); } });
 
 /* ---------- arranque ---------- */

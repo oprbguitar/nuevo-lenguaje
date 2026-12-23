@@ -26,7 +26,8 @@ export function empaquetar({ js, titulo = 'Programa Eñe', fuentes }) {
 </head>
 <body>
 <script type="module">
-// Programa hecho en Eñe
+// Programa hecho en Eñe. Incluye su motor: MIT, Copyright (c) 2026 Pierre R. Boss (oprbguitar)
+// https://github.com/oprbguitar/nuevo-lenguaje/blob/main/LICENSE
 const M = {};
 ${seguro(unirModulos(MODULOS_PAGINA, fuentes))}
 M.pagina.arrancar(${seguro(JSON.stringify(js))}, ${seguro(JSON.stringify(titulo))});

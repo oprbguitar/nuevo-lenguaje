@@ -7,14 +7,14 @@ import { montar3D } from './mundo3d.js';
 export const ESTILO = `
 .ene{--t:#12181f;--s:#4a5561;--l:#cdd7df;--a:#0ca678;font:16px/1.55 "Public Sans","Segoe UI",sans-serif;color:var(--t);display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:20px;box-sizing:border-box;min-height:100%}
 .ene *{box-sizing:border-box}.ene h1{font-size:28px;line-height:1.15;margin:0}.ene h2{font-size:20px;line-height:1.25;margin:4px 0 0}.ene p{margin:0;max-width:70ch;overflow-wrap:anywhere}
-.ene button{font:600 16px/1.2 inherit;font-family:inherit;padding:11px 18px;min-height:44px;border:1px solid #0b7f5d;border-radius:2px;background:var(--a);color:var(--t);cursor:pointer;transition:filter .14s}
+.ene button{font:600 16px/1.2 inherit;font-family:inherit;padding:11px 18px;min-height:44px;border:1px solid #0b7f5d;border-radius:8px;background:var(--a);color:var(--t);cursor:pointer;transition:filter .14s}
 .ene button:hover{filter:brightness(1.08)}.ene button:active{filter:brightness(.92)}.ene :focus-visible{outline:2px solid #1098ad;outline-offset:2px}
 .ene label{display:grid;gap:4px;font-size:14px;font-weight:600}.ene label.casilla{display:flex;align-items:center;gap:8px;min-height:44px}.ene label.casilla input{width:20px;height:20px;accent-color:var(--a)}
-.ene input:not([type=checkbox]),.ene select{font:16px inherit;font-family:inherit;padding:9px 11px;min-height:44px;border:1px solid #71808d;border-radius:2px;background:#fff;color:var(--t);max-width:100%}
-.ene .fila{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.ene .columna{display:flex;flex-direction:column;gap:12px;flex:1 1 200px}.ene .panel{display:flex;flex-direction:column;gap:10px;align-items:flex-start;width:100%;border-left:3px solid var(--l);padding:4px 0 4px 14px}
+.ene input:not([type=checkbox]),.ene select{font:16px inherit;font-family:inherit;padding:9px 11px;min-height:44px;border:1px solid #71808d;border-radius:8px;background:#fff;color:var(--t);max-width:100%}
+.ene .fila{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.ene .columna{display:flex;flex-direction:column;gap:12px;flex:1 1 200px}.ene .panel{display:flex;flex-direction:column;gap:10px;align-items:flex-start;width:100%;border:1px solid var(--l);border-radius:12px;padding:14px}
 .ene img{max-width:100%;height:auto}.ene .desliza{max-width:100%;overflow-x:auto}.ene table{border-collapse:collapse;font-size:15px}.ene th,.ene td{padding:8px 14px 8px 0;border-bottom:1px solid var(--l);text-align:left}.ene td.n,.ene th.n{text-align:right;font-variant-numeric:tabular-nums}
-.ene canvas{max-width:100%;display:block}.ene canvas.tres{width:100%;height:min(68vh,520px);touch-action:none;cursor:grab}.ene:has(>canvas.tres:only-child){padding:0;height:100%}.ene>canvas.tres:only-child{height:100%;min-height:200px}.ene figure{margin:0;width:100%;max-width:640px}.ene figcaption{font-weight:700;margin-bottom:6px}
-.ene svg text{font:13px "Public Sans","Segoe UI",sans-serif;fill:var(--t)}.ene .aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#12181f;color:#fff;padding:12px 18px;border-radius:2px;max-width:90vw;z-index:9}
+.ene .panel:empty{display:none}.ene img,.ene canvas:not(.tres:only-child){border-radius:8px}.ene canvas{max-width:100%;display:block}.ene canvas.tres{width:100%;height:min(68vh,520px);touch-action:none;cursor:grab}.ene:has(>canvas.tres:only-child){padding:0;height:100%}.ene>canvas.tres:only-child{height:100%;min-height:200px}.ene figure{margin:0;width:100%;max-width:640px}.ene figcaption{font-weight:700;margin-bottom:6px}
+.ene svg text{font:13px "Public Sans","Segoe UI",sans-serif;fill:var(--t)}.ene .aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#12181f;color:#fff;padding:12px 18px;border-radius:8px;max-width:90vw;z-index:9}
 @media (prefers-reduced-motion:reduce){.ene *{transition:none!important}}`;
 
 const PALETA = ['#1098ad', '#e8590c', '#0b7f5d', '#c2255c', '#9a6700', '#5f3dc4', '#4a5561'];

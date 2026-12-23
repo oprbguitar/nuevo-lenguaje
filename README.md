@@ -14,7 +14,7 @@ fin
 
 ![El taller de Eñe: piezas a la izquierda, programa al centro y un robot 3D como resultado](documentacion/graficos/taller-3d.jpg)
 
-> «Eñe» es un nombre provisional. Versión 0.1.0: sirve para aprender, crear prototipos y hacer herramientas pequeñas. No lo uses todavía para sistemas críticos.
+> «Eñe» es un nombre provisional. Versión 0.2.0: sirve para aprender, crear prototipos y hacer herramientas pequeñas. No lo uses todavía para sistemas críticos.
 
 ## Empezar
 
@@ -87,6 +87,12 @@ En el taller escribe *«dos cubos rojos que giren»* o *«guardar libros con tí
 
 Hay diez misiones con objetivos que se marcan solos, desde mostrar un saludo hasta crear un mundo 3D.
 
+### Un entorno que se adapta
+
+El menú lateral se pliega con un botón o con Ctrl + B, y en el celular se abre como cajón. En **Vista** eliges entre cinco temas, dos de alto contraste. **Ayuda** explica la sección que tienes abierta, **Documentación** se puede buscar y **Administrador** controla el portal de tu equipo.
+
+![El taller en tema oscuro, con el menú completo y la ayuda abierta](documentacion/graficos/taller-oscuro.jpg)
+
 ## Cómo funciona
 
 ![El viaje de un programa, desde el texto hasta el resultado](documentacion/graficos/viaje.svg)
@@ -150,7 +156,9 @@ Lee la historia completa, los proyectos en español y en chino, y la comparació
 - [Desarrollo: arquitectura, pruebas y publicación](documentacion/desarrollo.md)
 - [Historia y proyectos relacionados](documentacion/historia.md)
 - [Sistema de diseño del portal](DESIGN.md)
+- [Perfil](documentacion/perfil.md), [estado](documentacion/estado.md) y [decisiones](documentacion/decisiones/) del proyecto
+- [Instrucciones para agentes de IA](AGENTS.md)
 
 ## Licencia
 
-Todavía no se ha elegido una. Mientras no exista un archivo `LICENSE`, el código se puede leer, pero no hay permiso explícito para reutilizarlo.
+[MIT](LICENSE): puedes usar, cambiar y compartir Eñe si conservas el aviso. Los programas que escribas son tuyos. El motivo y el alcance están en la [decisión 002](documentacion/decisiones/002-licencia-mit.md).

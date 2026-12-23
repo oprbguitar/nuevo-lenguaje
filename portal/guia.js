@@ -116,19 +116,50 @@ const SECCIONES = () => [
       [A('https://ziglang.org', 'Zig'), L('Lenguaje de bajo nivel, alternativa a C', 'Low-level language, an alternative to C'), L('Rinde parecido a Rust: cuál gana depende del programa', 'Performs close to Rust: which one wins depends on the program')],
       [A('https://www.modular.com/blog/modular-26-5-mojo-1-0-is-here', 'Mojo'), L('Lenguaje parecido a Python para cálculo e IA. Llegó a 1.0 en 2026', 'Python-like language for computing and AI. Reached 1.0 in 2026'), L('Pensado para cálculo intensivo; Eñe, para aprender y crear', 'Built for heavy computing; Eñe for learning and creating')]])}`],
 
+  ['portal', L('Usar y administrar el portal', 'Using and managing the portal'), () => `
+    <p>${L('Hay dos formas de usar Eñe: la página pública, que no se instala, y el portal local, que corre en tu equipo.', 'There are two ways to use Eñe: the public page, with nothing to install, and the local portal, which runs on your computer.')}</p>
+    ${tabla([L('Función', 'Feature'), L('Página pública', 'Public page'), L('Portal local', 'Local portal')], [[L('Taller, bloques, misiones y 3D', 'Workshop, blocks, missions and 3D'), L('Sí', 'Yes'), L('Sí', 'Yes')], [L('Bases de datos', 'Databases'), L('En el navegador', 'In the browser'), L('En el navegador o en un archivo SQLite', 'In the browser or in a SQLite file')], [L('Inteligencia artificial', 'Artificial intelligence'), 'No', L('Sí, con tu clave o un modelo local', 'Yes, with your key or a local model')], [L('Encender y apagar', 'Turn on and off'), L('No aplica', 'Not applicable'), L('Interruptor, Administrador o consola', 'Switch, Administrator or console')]])}
+    <h3>${L('Encender y apagar', 'Turning on and off')}</h3>${cmd('ene portal encender\nene portal estado\nene portal apagar')}<p>${L('En Windows también sirven <strong>Encender portal</strong> y <strong>Apagar portal</strong>, con doble clic. Tu programa queda guardado en el navegador.', 'On Windows you can also double-click <strong>Encender portal</strong> and <strong>Apagar portal</strong>. Your program stays saved in the browser.')}</p>
+    <h3>${L('Menú, temas y ayuda', 'Menu, themes and help')}</h3><ul><li>${L('El primer botón de la cabecera, o Ctrl + B, cambia el menú entre completo y compacto. En el celular lo abre y lo cierra.', 'The first button in the header, or Ctrl + B, switches the menu between full and compact. On a phone it opens and closes it.')}</li><li>${L('En «Vista» eliges entre cinco temas, dos de ellos de alto contraste.', 'Under “View” you choose from five themes, two of them high contrast.')}</li><li>${L('«Ayuda» explica la sección que tienes abierta y te sigue cuando cambias. Ciérrala con Escape.', '“Help” explains the section you have open and follows you as you move. Close it with Escape.')}</li></ul>`],
+  ['problemas', L('Si algo falla', 'If something fails'), () => tabla([L('Qué pasa', 'What happens'), L('Qué hacer', 'What to do')], [
+    [L('Hay un aviso rojo bajo el código', 'There is a red note under the code'), L('Pulsa el número de línea para ir al error. El aviso propone una corrección cuando puede.', 'Press the line number to jump to the error. The note suggests a fix when it can.')],
+    [L('El programa no termina', 'The program does not finish'), L('Pulsa «Detener». Luego revisa que tus repeticiones tengan un final.', 'Press “Stop”. Then check that your loops have an end.')],
+    [L('No veo los bloques', 'I cannot see the blocks'), L('Corrige primero el error del código: los bloques necesitan un programa completo.', 'Fix the code error first: blocks need a complete program.')],
+    [L('Perdí mi programa anterior', 'I lost my previous program'), L('El taller recuerda solo el último código. Usa «Archivo», «Guardar en este navegador» para conservar varios. Si borras los datos del navegador, también se borran.', 'The workshop only remembers the latest code. Use “File”, “Save in this browser” to keep several. Clearing browser data deletes them too.')],
+    [L('El portal no responde', 'The portal does not answer'), L('Enciéndelo otra vez con <code>ene portal encender</code> y recarga la página.', 'Turn it on again with <code>ene portal encender</code> and reload the page.')],
+    [L('La IA no contesta', 'The AI does not answer'), L('Revisa la clave, el modelo y tu conexión en «Administrador».', 'Check the key, the model and your connection under “Administrator”.')]])],
+  ['glosario', L('Glosario', 'Glossary'), () => tabla([L('Palabra', 'Word'), L('Significa', 'Meaning')], [
+    [L('Orden', 'Command'), L('Algo que le pides a la computadora, como <code>mostrar</code>.', 'Something you ask the computer to do, like <code>mostrar</code>.')],
+    ['Variable', L('Un nombre que recuerda un valor.', 'A name that remembers a value.')],
+    [L('Función', 'Function'), L('Una orden nueva que tú inventas.', 'A new command that you invent.')],
+    [L('Lista', 'List'), L('Varios valores en orden.', 'Several values in order.')],
+    [L('Tabla', 'Table'), L('Datos en filas y columnas, dentro de una base de datos.', 'Data in rows and columns, inside a database.')],
+    [L('Compilador', 'Compiler'), L('El programa que lee tu texto, lo revisa y lo traduce.', 'The program that reads your text, checks it and translates it.')],
+    ['API', L('Una puerta para pedir datos o servicios a otro programa por internet.', 'A door for requesting data or services from another program over the internet.')],
+    ['WebAssembly', L('El lenguaje de máquina que entienden los navegadores.', 'The machine language browsers understand.')]])],
   ['limites', L('Alcance y límites', 'Scope and limits'), () => `
-    <p>${L('Esta es la versión 0.1. Sirve para aprender, enseñar y hacer aplicaciones pequeñas. Todavía no la uses para dinero, salud ni datos sensibles.', 'This is version 0.1. It is good for learning, teaching and small applications. Do not use it yet for money, health or sensitive data.')}</p>
+    <p>${L('Esta es la versión 0.2. Sirve para aprender, enseñar y hacer aplicaciones pequeñas. Todavía no la uses para dinero, salud ni datos sensibles.', 'This is version 0.2. It is good for learning, teaching and small applications. Do not use it yet for money, health or sensitive data.')}</p>
     <ul><li>${L('A Python se traducen la lógica, la consola y los datos. Las pantallas, el dibujo y el 3D quedan para la web.', 'Logic, console and data translate to Python. Screens, drawing and 3D stay on the web.')}</li>
     <li>${L('A la máquina bajan solo las funciones de puros números, para estudiarlas. Los programas se ejecutan en JavaScript.', 'Only number-only functions reach the machine, for study. Programs run as JavaScript.')}</li>
     <li>${L('La aplicación de escritorio es una página que abre en su propia ventana del navegador; no es un .exe independiente.', 'The desktop app is a page that opens in its own browser window; it is not a standalone .exe.')}</li>
     <li>${L('No hay un servidor web propio ni cuentas de usuario: las aplicaciones guardan los datos en cada equipo.', 'There is no web server or user accounts: apps store data on each device.')}</li>
     <li>${L('El 3D usa formas simples. Todavía no importa modelos ni texturas.', '3D uses simple shapes. It does not import models or textures yet.')}</li></ul>
-    <p>${A(REPO, L('Código, documentación y problemas conocidos en GitHub', 'Code, documentation and known issues on GitHub'))}</p>`],
+    <p>${A(REPO, L('Código, documentación y problemas conocidos en GitHub', 'Code, documentation and known issues on GitHub'))}. ${L('El código tiene licencia MIT: puedes usarlo, cambiarlo y compartirlo si conservas el aviso. Los programas que escribas son tuyos.', 'The code is MIT licensed: you can use, change and share it if you keep the notice. The programs you write are yours.')}</p>`],
 ];
 
 export function pintarGuia(caja) {
   const s = SECCIONES();
-  caja.innerHTML = `<nav class="indice" aria-label="${L('Índice de la guía', 'Guide contents')}">${s.map(([id, t]) => `<a href="#guia/${id}">${t}</a>`).join('')}</nav><div class="guia-texto"><h2>${L('Guía de Eñe', 'Eñe guide')}</h2>${s.map(([id, t, f]) => `<section id="g-${id}"><h2>${t}</h2>${f()}</section>`).join('')}</div>`;
+  caja.innerHTML = `<div class="indice"><label for="buscar-guia">${L('Buscar en la documentación', 'Search the documentation')}</label><input id="buscar-guia" type="search" autocomplete="off" placeholder="${L('Por ejemplo: tabla, cubo, error', 'For example: table, cube, error')}"><p id="nota-guia" role="status"></p><nav aria-label="${L('Índice de la guía', 'Guide contents')}">${s.map(([id, t]) => `<a href="#guia/${id}">${t}</a>`).join('')}</nav></div><div class="guia-texto"><h2>${L('Guía de Eñe', 'Eñe guide')}</h2>${s.map(([id, t, f]) => `<section id="g-${id}"><h2>${t}</h2>${f()}</section>`).join('')}</div>`;
+  const plano = x => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), campo = caja.querySelector('#buscar-guia'), nota = caja.querySelector('#nota-guia');
+  const partes = s.map(([id]) => { const nodo = caja.querySelector(`#g-${id}`); return { nodo, enlace: caja.querySelector(`a[href="#guia/${id}"]`), texto: plano(nodo.textContent) }; });
+  const buscar = () => {
+    const q = plano(campo.value.trim()); let n = 0;
+    for (const p of partes) { const si = q.split(/\s+/).every(x => p.texto.includes(x)); p.nodo.hidden = p.enlace.hidden = !si; n += si; }
+    nota.textContent = !q ? '' : n ? `${n} ${L(n === 1 ? 'tema encontrado' : 'temas encontrados', n === 1 ? 'topic found' : 'topics found')}` : L('Sin resultados. Prueba con otra palabra.', 'No results. Try another word.');
+  };
+  campo.oninput = buscar;
+  // Un enlace directo a un tema siempre lo muestra, aunque la búsqueda lo hubiera ocultado.
+  return id => { if (caja.querySelector(`#g-${id}`)?.hidden) { campo.value = ''; buscar(); } };
 }
 
 /* ---------- portada: el viaje de un programa, en vivo ---------- */

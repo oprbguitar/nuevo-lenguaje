@@ -7,7 +7,7 @@ import { aMaquina } from './generar-maquina.js';
 import { aEne, aExpresion, partes } from './generar-ene.js';
 import { explicar } from './explicar.js';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
 
 /** Analiza y revisa. Lanza ErrorEne si algo no se entiende. */
 export function compilar(fuente, opciones = {}) {

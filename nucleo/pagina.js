@@ -6,7 +6,7 @@ import { ErrorEne } from './palabras.js';
 
 export async function arrancar(js, nombre = 'programa') {
   const st = document.createElement('style');
-  st.textContent = ESTILO + '.ene-consola{font:15px/1.6 "IBM Plex Mono",Consolas,monospace;padding:0 20px 20px;white-space:pre-wrap;overflow-wrap:anywhere}.ene-consola:empty{display:none}.ene-consola .mal{color:#b02525;font-weight:600}.ene-consola form{display:flex;gap:8px;flex-wrap:wrap}.ene-consola input{font:inherit;padding:8px;min-height:44px;border:1px solid #71808d;border-radius:2px}.ene-consola button{font:600 15px inherit;padding:8px 14px;min-height:44px;border:1px solid #0b7f5d;border-radius:2px;background:#0ca678;color:#12181f}';
+  st.textContent = ESTILO + '.ene-consola{font:15px/1.6 "IBM Plex Mono",Consolas,monospace;padding:0 20px 20px;white-space:pre-wrap;overflow-wrap:anywhere}.ene-consola:empty{display:none}.ene-consola .mal{color:#b02525;font-weight:600}.ene-consola form{display:flex;gap:8px;flex-wrap:wrap}.ene-consola input{font:inherit;padding:8px;min-height:44px;border:1px solid #71808d;border-radius:8px}.ene-consola button{font:600 15px inherit;padding:8px 14px;min-height:44px;border:1px solid #0b7f5d;border-radius:8px;background:#0ca678;color:#12181f}';
   document.head.append(st); document.body.style.margin = '0';
   const raiz = document.createElement('main'), con = document.createElement('section'); raiz.className = 'ene'; raiz.style.minHeight = '0'; con.className = 'ene-consola'; con.setAttribute('aria-live', 'polite'); document.body.append(raiz, con);
   const linea = (t, c) => { const d = document.createElement('div'); d.textContent = t; if (c) d.className = c; con.append(d); };

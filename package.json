@@ -1,6 +1,7 @@
 {
   "name": "lenguaje-ene",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "license": "MIT",
   "description": "Eñe: un lenguaje de programación en español",
   "type": "module",
   "private": true,

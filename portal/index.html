@@ -9,24 +9,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;600;700;800&display=swap">
+<script src="antes.js"></script>
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body data-zona="programa">
 <a class="saltar" href="#principal">Ir al contenido</a>
 <header class="barra">
+  <button type="button" class="boton oscuro" id="boton-lateral" aria-label="Menú" aria-expanded="true" aria-controls="lateral" aria-keyshortcuts="Control+B"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <h1 class="marca"><img src="marca.svg" alt="" width="34" height="34"><span>Eñe</span></h1>
-  <nav aria-label="Secciones">
-    <a href="#inicio" data-ir="inicio">Inicio</a><a href="#taller" data-ir="taller">Taller</a><a href="#misiones" data-ir="misiones">Misiones</a><a href="#ejemplos" data-ir="ejemplos">Ejemplos</a><a href="#guia" data-ir="guia">Guía</a>
-  </nav>
   <div class="servicios">
     <a class="boton oscuro" id="descargar" href="https://github.com/oprbguitar/nuevo-lenguaje" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span class="largo">Descargar</span></a>
     <button type="button" class="boton oscuro idioma" id="idioma"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span class="largo" id="texto-idioma">English</span></button>
+    <div class="vista-menu"><button type="button" class="boton oscuro" id="boton-vista" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-vista"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="largo">Vista</span></button><div id="menu-vista" role="menu" aria-label="Vista" hidden></div></div>
     <button type="button" class="boton oscuro" id="abrir-ia"><span class="luz" id="luz-ia" aria-hidden="true"></span><span class="largo" id="texto-ia">Conectar IA</span><span class="corto" id="ia-corto" aria-hidden="true">IA</span></button>
     <button type="button" class="interruptor" id="interruptor" role="switch" aria-checked="true"><span class="palanca" aria-hidden="true"></span><span class="largo" id="texto-interruptor">Encendido</span></button>
   </div>
 </header>
 
-<main id="principal">
+<div class="armazon">
+<nav class="lateral" id="lateral" aria-label="Secciones"></nav>
+<div class="fondo" id="fondo" hidden></div>
+<main id="principal" tabindex="-1">
   <section class="vista lectura" id="vista-inicio" hidden></section>
   <section class="vista taller" id="vista-taller" hidden aria-label="Taller">
     <aside class="zona piezas" aria-label="Piezas del lenguaje">
@@ -83,7 +86,11 @@
   <section class="vista lectura" id="vista-misiones" hidden></section>
   <section class="vista lectura" id="vista-ejemplos" hidden></section>
   <section class="vista guia" id="vista-guia" hidden></section>
+  <section class="vista lectura" id="vista-administrar" hidden></section>
 </main>
+<aside class="ayuda" id="ayuda" aria-labelledby="titulo-ayuda" hidden></aside>
+</div>
+<nav class="barra-movil" id="barra-movil" aria-label="Secciones principales"></nav>
 
 <dialog id="dialogo-ia" aria-labelledby="titulo-ia"><form method="dialog" id="form-ia">
   <h2 id="titulo-ia">Conectar una inteligencia artificial</h2>
