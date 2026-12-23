@@ -1,0 +1,24 @@
+# Construye un robot con piezas simples. Luego expórtalo a Blender o a una impresora 3D.
+escena "cielo"
+camara 6, 6, 9
+piso 9, "pasto"
+
+cuerpo = caja 1.6, 1.8, 1, "turquesa"
+mover cuerpo, 0, 1.9, 0
+
+cabeza = cubo 1, "gris claro"
+mover cabeza, 0, 3.4, 0
+
+# Con «para cada» creamos el lado izquierdo y el derecho a la vez.
+para cada lado en [-1, 1]
+  ojo = esfera 0.13, "noche"
+  mover ojo, lado * 0.24, 3.5, 0.48
+  brazo = cilindro 0.17, 1.5, "naranja"
+  mover brazo, lado * 1.05, 1.95, 0
+  rotar brazo, 0, 0, lado * 14
+  pierna = cilindro 0.24, 1, "gris"
+  mover pierna, lado * 0.42, 0.5, 0
+fin
+
+antena = cono 0.1, 0.6, "rojo"
+mover antena, 0, 4.2, 0

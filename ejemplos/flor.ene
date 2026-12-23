@@ -1,0 +1,14 @@
+# Dibuja una flor: el lápiz avanza y gira, una y otra vez.
+lienzo 460, 460, "noche"
+grosor_lapiz 2
+colores = ["rosado", "coral", "amarillo", "turquesa"]
+
+para petalo desde 1 hasta 36
+  color_lapiz colores[petalo mod 4 + 1]
+  repetir 4 veces
+    avanzar 120
+    girar 90
+  fin
+  girar 10
+  esperar 0.03
+fin

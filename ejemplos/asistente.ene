@@ -1,0 +1,22 @@
+# Conversa con una inteligencia artificial. Antes, conéctala en el botón «Conectar IA».
+ventana "Mi asistente"
+titulo "Pregúntame lo que quieras"
+
+pregunta = campo "Tu pregunta"
+enviar = boton "Preguntar"
+respuesta = texto ""
+
+al pulsar enviar
+  si pregunta.valor es ""
+    aviso "Escribe una pregunta"
+  sino
+    enviar.activo = falso
+    cambiar respuesta a "Pensando…"
+    intentar
+      cambiar respuesta a consultar ia "Responde para una persona de 10 años: {pregunta.valor}"
+    si falla con problema
+      cambiar respuesta a problema
+    fin
+    enviar.activo = verdadero
+  fin
+fin

@@ -1,0 +1,15 @@
+# Eñe, Python y JavaScript en un mismo programa. Este se ejecuta desde la consola:
+#   ene ejecutar ejemplos/tres_idiomas.ene
+mostrar "1. Hola desde Eñe"
+
+codigo python
+import sys
+print(f"2. Hola desde Python {sys.version_info.major}.{sys.version_info.minor}")
+fin codigo
+
+usar javascript "node:os" como sistema
+memoria = 0
+codigo javascript
+  memoria = Math.round(sistema.totalmem() / 1024 ** 3);
+fin codigo
+mostrar "3. JavaScript dice que tu equipo tiene {memoria} GB de memoria"

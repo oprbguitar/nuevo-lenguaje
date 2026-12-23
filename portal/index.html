@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eñe · programa en español</title>
+<meta name="description" content="Un lenguaje de programación en español, con código, bloques, bases de datos, 3D e inteligencia artificial.">
+<link rel="icon" href="marca.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body data-zona="programa">
+<a class="saltar" href="#principal">Ir al contenido</a>
+<header class="barra">
+  <h1 class="marca"><img src="marca.svg" alt="" width="34" height="34"><span>Eñe</span></h1>
+  <nav aria-label="Secciones">
+    <a href="#inicio" data-ir="inicio">Inicio</a><a href="#taller" data-ir="taller">Taller</a><a href="#misiones" data-ir="misiones">Misiones</a><a href="#ejemplos" data-ir="ejemplos">Ejemplos</a><a href="#guia" data-ir="guia">Guía</a>
+  </nav>
+  <div class="servicios">
+    <a class="boton oscuro" id="descargar" href="https://github.com/oprbguitar/nuevo-lenguaje" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span class="largo">Descargar</span></a>
+    <button type="button" class="boton oscuro idioma" id="idioma"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span class="largo" id="texto-idioma">English</span></button>
+    <button type="button" class="boton oscuro" id="abrir-ia"><span class="luz" id="luz-ia" aria-hidden="true"></span><span class="largo" id="texto-ia">Conectar IA</span><span class="corto" aria-hidden="true">IA</span></button>
+    <button type="button" class="interruptor" id="interruptor" role="switch" aria-checked="true"><span class="palanca" aria-hidden="true"></span><span class="largo" id="texto-interruptor">Encendido</span></button>
+  </div>
+</header>
+
+<main id="principal">
+  <section class="vista lectura" id="vista-inicio" hidden></section>
+  <section class="vista taller" id="vista-taller" hidden aria-label="Taller">
+    <aside class="zona piezas" aria-label="Piezas del lenguaje">
+      <div class="zona-titulo"><h2>Piezas</h2></div>
+      <label class="oculto" for="buscar-pieza">Buscar una pieza</label>
+      <input id="buscar-pieza" type="search" placeholder="Buscar: repetir, botón…" autocomplete="off">
+      <div id="piezas"></div>
+    </aside>
+
+    <div class="zona programa">
+      <form class="pedido" id="pedido">
+        <label for="deseo">¿Qué quieres crear? Dilo con tus palabras.</label>
+        <div><input id="deseo" type="text" placeholder="Por ejemplo: dos cubos rojos que giren" autocomplete="off"><button class="boton" id="crear">Crear</button></div>
+        <p id="pedido-nota" role="status"></p>
+      </form>
+      <section class="mision-actual" id="mision-actual" hidden aria-label="Misión actual"></section>
+      <div class="controles">
+        <button type="button" class="boton primario" id="ejecutar" title="Ctrl + Enter">Ejecutar</button>
+        <button type="button" class="boton" id="pasos">Paso a paso</button>
+        <button type="button" class="boton peligro" id="detener" disabled>Detener</button>
+        <div class="segmento" role="group" aria-label="Forma de programar"><button type="button" id="modo-codigo" aria-pressed="true">Código</button><button type="button" id="modo-bloques" aria-pressed="false">Bloques</button></div>
+        <button type="button" class="boton solo-medio" id="ver-piezas" aria-expanded="false">Piezas</button>
+        <div class="menu"><button type="button" class="boton" id="boton-menu" aria-expanded="false" aria-controls="menu">Archivo</button>
+          <div id="menu" hidden>
+            <button type="button" data-accion="nuevo">Nuevo</button><button type="button" data-accion="guardar">Guardar en este navegador</button><button type="button" data-accion="abrir">Abrir…</button><button type="button" data-accion="ordenar">Ordenar el código</button><button type="button" data-accion="enlace">Copiar enlace</button>
+            <p>Llevar a</p>
+            <button type="button" data-accion="ene">Archivo .ene</button><button type="button" data-accion="html">Página web (.html)</button><button type="button" data-accion="python">Python (.py)</button><button type="button" data-accion="blender">Blender (.py)</button><button type="button" data-accion="obj">Modelo 3D (.obj)</button><button type="button" data-accion="stl">Impresión 3D (.stl)</button>
+          </div></div>
+      </div>
+      <div class="pasos-barra" id="pasos-barra" hidden><button type="button" class="boton primario" id="siguiente">Siguiente paso</button><button type="button" class="boton" id="solo">Seguir solo, despacio</button><button type="button" class="boton" id="hasta-fin">Hasta el final</button></div>
+      <div class="editor" id="editor">
+        <div class="numeros" id="numeros" aria-hidden="true"></div>
+        <div class="hoja" id="hoja"><div class="franja" id="franja" hidden></div><pre id="pintado" aria-hidden="true"></pre>
+          <textarea id="codigo" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código del programa" aria-describedby="diagnostico"></textarea>
+          <div class="sugerencias" id="sugerencias" hidden></div></div>
+      </div>
+      <div class="bloques" id="bloques" hidden></div>
+      <div class="diagnostico" id="diagnostico" role="status"></div>
+    </div>
+
+    <div class="zona resultado">
+      <div class="pestanas" role="tablist" aria-label="Resultado y traducciones">
+        <button role="tab" id="p-salida" aria-controls="salida" data-panel="salida" aria-selected="true">Resultado</button><button role="tab" id="p-palabras" aria-controls="panel" data-panel="palabras" aria-selected="false" tabindex="-1">En palabras</button><button role="tab" id="p-javascript" aria-controls="panel" data-panel="javascript" aria-selected="false" tabindex="-1">JavaScript</button><button role="tab" id="p-python" aria-controls="panel" data-panel="python" aria-selected="false" tabindex="-1">Python</button><button role="tab" id="p-maquina" aria-controls="panel" data-panel="maquina" aria-selected="false" tabindex="-1">Máquina</button><button role="tab" id="p-sql" aria-controls="panel" data-panel="sql" aria-selected="false" tabindex="-1">SQL</button>
+      </div>
+      <div class="salida" id="salida" role="tabpanel" aria-labelledby="p-salida">
+        <div class="pantalla" id="pantalla" hidden></div>
+        <div class="memoria" id="memoria" hidden aria-live="off"></div>
+        <div class="consola" id="consola" role="log" aria-label="Consola"></div>
+      </div>
+      <div class="traduccion" id="panel" role="tabpanel" tabindex="0" hidden></div>
+    </div>
+    <div class="zonas-movil" role="group" aria-label="Zona visible"><button type="button" data-zona="piezas">Piezas</button><button type="button" data-zona="programa">Programa</button><button type="button" data-zona="resultado">Resultado</button></div>
+  </section>
+  <section class="vista lectura" id="vista-misiones" hidden></section>
+  <section class="vista lectura" id="vista-ejemplos" hidden></section>
+  <section class="vista guia" id="vista-guia" hidden></section>
+</main>
+
+<dialog id="dialogo-ia" aria-labelledby="titulo-ia"><form method="dialog" id="form-ia">
+  <h2 id="titulo-ia">Conectar una inteligencia artificial</h2>
+  <p>Con una IA conectada puedes pedir programas con tus palabras, recibir explicaciones y usar «consultar ia» en tu código. La clave se guarda en un archivo de este equipo y no se sube al repositorio.</p>
+  <label>Servicio<select id="ia-proveedor"><option value="claude">Claude (Anthropic)</option><option value="openai">Compatible con OpenAI</option><option value="local">Local con Ollama, sin clave</option></select></label>
+  <label>Modelo<input id="ia-modelo" autocomplete="off" placeholder="Nombre del modelo"></label>
+  <label>Dirección (opcional)<input id="ia-url" autocomplete="off" placeholder="Solo si usas otro servidor"></label>
+  <label id="ia-caja-clave">Clave de API<input id="ia-clave" type="password" autocomplete="off" placeholder="Vacío: conserva la que ya guardaste"></label>
+  <p class="mal" id="ia-error" role="alert"></p>
+  <div class="acciones"><button class="boton" value="no" formnovalidate>Cerrar</button><button class="boton primario" id="ia-guardar" value="si">Guardar</button></div>
+</form></dialog>
+<dialog id="dialogo-abrir" aria-labelledby="titulo-abrir"><form method="dialog"><h2 id="titulo-abrir">Abrir un programa</h2><div id="guardados"></div>
+  <div class="acciones"><label class="boton archivo">Desde un archivo .ene<input type="file" id="archivo" accept=".ene,.txt"></label><button class="boton">Cerrar</button></div></form></dialog>
+<dialog id="dialogo-guardar" aria-labelledby="titulo-guardar"><form method="dialog" id="form-guardar"><h2 id="titulo-guardar">Guardar programa</h2><label>Nombre<input id="nombre-programa" required maxlength="60" autocomplete="off"></label><div class="acciones"><button class="boton" value="no" formnovalidate>Cancelar</button><button class="boton primario" value="si">Guardar</button></div></form></dialog>
+<div class="apagado" id="apagado" hidden role="alertdialog" aria-labelledby="titulo-apagado"><div><img src="marca.svg" alt="" width="56" height="56"><h2 id="titulo-apagado">El portal está apagado</h2><p>Tu trabajo quedó guardado en este navegador.</p><p><span>Para encenderlo otra vez, abre</span> <strong>Encender portal</strong> <span>en la carpeta del proyecto, o escribe en la consola:</span></p><code>ene portal encender</code><p id="apagado-nota">Esta página volverá sola cuando el portal encienda.</p></div></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

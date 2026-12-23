@@ -1,0 +1,20 @@
+# Trae datos reales de internet: el clima, desde el servicio abierto Open-Meteo.
+ciudades = {
+  Lima: {latitud: -12.05, longitud_este: -77.04},
+  Cusco: {latitud: -13.53, longitud_este: -71.97},
+  Iquitos: {latitud: -3.75, longitud_este: -73.25}
+}
+temperaturas = []
+
+ventana "Clima de hoy"
+titulo "Clima de hoy"
+estado = texto "Consultando…"
+
+para cada ciudad en ciudades
+  lugar = ciudades[ciudad]
+  datos = pedir "https://api.open-meteo.com/v1/forecast?latitude={lugar.latitud}&longitude={lugar.longitud_este}&current=temperature_2m"
+  agregar {nombre: ciudad, grados: datos.current.temperature_2m} a temperaturas
+fin
+
+cambiar estado a "Temperatura en este momento, en grados Celsius."
+grafico "barras", temperaturas

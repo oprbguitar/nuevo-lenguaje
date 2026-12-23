@@ -1,0 +1,37 @@
+# Funciones de puros números. Mira la pestaña «Máquina»: verás sus instrucciones y sus bytes.
+funcion fibonacci(n)
+  si n < 2
+    devolver n
+  fin
+  devolver fibonacci(n - 1) + fibonacci(n - 2)
+fin
+
+funcion factorial(n)
+  resultado = 1
+  para i desde 2 hasta n
+    resultado = resultado * i
+  fin
+  devolver resultado
+fin
+
+funcion es_primo(n)
+  si n < 2
+    devolver 0
+  fin
+  divisor = 2
+  mientras divisor * divisor <= n
+    si n mod divisor es 0
+      devolver 0
+    fin
+    sumar 1 a divisor
+  fin
+  devolver 1
+fin
+
+mostrar "Fibonacci de 20: {fibonacci(20)}"
+mostrar "Factorial de 10: {factorial(10)}"
+para n desde 1 hasta 30
+  si es_primo(n) es 1
+    mostrar "{n} es primo"
+  fin
+fin

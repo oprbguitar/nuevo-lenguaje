@@ -1,0 +1,27 @@
+# Una mascota con vida propia. Un molde sirve para crear muchas.
+molde Mascota(nombre, energia, alegria)
+  funcion jugar()
+    si mi.energia < 20
+      devolver "{mi.nombre} está cansada y prefiere dormir."
+    fin
+    mi.energia = mi.energia - 20
+    mi.alegria = mi.alegria + 15
+    devolver "{mi.nombre} corre feliz."
+  fin
+
+  funcion dormir()
+    mi.energia = 100
+    devolver "{mi.nombre} durmió y recuperó su energía."
+  fin
+fin
+
+luna = nuevo Mascota("Luna", 50, 40)
+
+para dia desde 1 hasta 4
+  mostrar "Día {dia}: " + luna.jugar()
+  si luna.energia < 20
+    mostrar luna.dormir()
+  fin
+fin
+
+mostrar "Alegría final: {luna.alegria}"

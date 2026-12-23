@@ -1,0 +1,43 @@
+# Un juego de preguntas con puntaje. Cambia la lista y tendrás el tuyo.
+preguntas = [
+  {texto: "¿Cuál es la capital del Perú?", opciones: ["Cusco", "Lima", "Arequipa"], correcta: "Lima"},
+  {texto: "¿Cuántos lados tiene un hexágono?", opciones: ["Cinco", "Seis", "Ocho"], correcta: "Seis"},
+  {texto: "¿Qué planeta está más cerca del Sol?", opciones: ["Mercurio", "Venus", "Marte"], correcta: "Mercurio"}
+]
+turno = 1
+puntos = 0
+
+ventana "Juego de preguntas"
+titulo "Juego de preguntas"
+marcador = texto "Puntos: 0"
+panel zona
+fin
+
+funcion mostrar_pregunta()
+  limpiar zona
+  dentro de zona
+    si turno > longitud(preguntas)
+      subtitulo "Terminaste con {puntos} de {longitud(preguntas)}"
+    sino
+      actual = preguntas[turno]
+      subtitulo actual.texto
+      fila
+        para cada opcion en actual.opciones
+          boton opcion al pulsar
+            si opcion es actual.correcta
+              sumar 1 a puntos
+              aviso "¡Correcto!"
+            sino
+              aviso "Era: {actual.correcta}"
+            fin
+            sumar 1 a turno
+            cambiar marcador a "Puntos: {puntos}"
+            mostrar_pregunta()
+          fin
+        fin
+      fin
+    fin
+  fin
+fin
+
+mostrar_pregunta()

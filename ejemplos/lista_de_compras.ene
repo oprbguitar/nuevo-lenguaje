@@ -1,0 +1,40 @@
+# Una aplicación web completa: escribe, agrega y marca lo que ya compraste.
+ventana "Lista de compras", "crema"
+titulo "Lista de compras"
+pendientes = 0
+
+estado = texto "Todavía no hay nada en la lista."
+
+fila
+  nuevo_producto = campo "¿Qué falta en casa?"
+  agregar_boton = boton "Agregar"
+fin
+
+panel lista
+fin
+
+funcion actualizar_estado()
+  cambiar estado a "Faltan {pendientes} cosas por comprar."
+fin
+
+al pulsar agregar_boton
+  nombre = limpiar_espacios(nuevo_producto.valor)
+  si nombre es ""
+    aviso "Escribe primero el producto"
+  sino
+    sumar 1 a pendientes
+    dentro de lista
+      producto = casilla nombre
+      al cambiar producto
+        si producto.valor
+          restar 1 a pendientes
+        sino
+          sumar 1 a pendientes
+        fin
+        actualizar_estado()
+      fin
+    fin
+    nuevo_producto.valor = ""
+    actualizar_estado()
+  fin
+fin

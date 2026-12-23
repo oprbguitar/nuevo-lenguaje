@@ -1,0 +1,50 @@
+# Una tienda con base de datos, tabla y gráfico. Los datos quedan guardados.
+conectar base "tienda.db"
+crear tabla productos con nombre texto, precio numero, cantidad numero
+
+# La primera vez, ponemos algunos productos de ejemplo.
+si contar en productos es 0
+  guardar en productos {nombre: "Pan", precio: 0.5, cantidad: 40}
+  guardar en productos {nombre: "Leche", precio: 4.2, cantidad: 12}
+  guardar en productos {nombre: "Queso", precio: 18, cantidad: 5}
+fin
+
+ventana "Mi tienda"
+titulo "Mi tienda"
+
+fila
+  nombre_campo = campo "Producto"
+  precio_campo = campo_numero "Precio"
+  cantidad_campo = campo_numero "Cantidad"
+  guardar_boton = boton "Guardar"
+fin
+
+panel resumen
+fin
+
+funcion refrescar()
+  productos_guardados = buscar en productos ordenar por nombre
+  por_acabarse = contar en productos donde cantidad < 10
+  limpiar resumen
+  dentro de resumen
+    texto "Productos por acabarse: {por_acabarse}"
+    mostrar_tabla productos_guardados
+    existencias = []
+    para cada p en productos_guardados
+      agregar {nombre: p.nombre, cantidad: p.cantidad} a existencias
+    fin
+    grafico "barras", existencias, "Unidades en la tienda"
+  fin
+fin
+
+al pulsar guardar_boton
+  si nombre_campo.valor es ""
+    aviso "Escribe el nombre del producto"
+  sino
+    guardar en productos {nombre: nombre_campo.valor, precio: precio_campo.valor, cantidad: cantidad_campo.valor}
+    nombre_campo.valor = ""
+    refrescar()
+  fin
+fin
+
+refrescar()

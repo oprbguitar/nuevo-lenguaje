@@ -1,0 +1,35 @@
+# Un pequeño sistema solar. Arrastra la escena para mirarla desde otro lado.
+escena "noche"
+camara 0, 9, 13
+
+esfera 1.4, "amarillo"
+
+molde Planeta(cuerpo, distancia, rapidez, angulo)
+  funcion moverse()
+    mi.angulo = mi.angulo + mi.rapidez
+    mover mi.cuerpo, coseno(mi.angulo) * mi.distancia, 0, seno(mi.angulo) * mi.distancia
+  fin
+fin
+
+planetas = [
+  nuevo Planeta(esfera(0.3, "arena"), 2.4, 2.2, 0),
+  nuevo Planeta(esfera(0.45, "celeste"), 3.8, 1.4, 90),
+  nuevo Planeta(esfera(0.38, "coral"), 5.2, 1, 200),
+  nuevo Planeta(esfera(0.8, "marron claro"), 7.2, 0.5, 300)
+]
+anillo = rosquilla 1.25, 0.09, "dorado"
+rotar anillo, 20, 0, 0
+
+funcion avanzar_planetas()
+  para cada p en planetas
+    p.moverse()
+  fin
+  gigante = planetas[4].cuerpo
+  mover anillo, gigante.x, gigante.y, gigante.z
+fin
+
+avanzar_planetas()
+
+cada cuadro
+  avanzar_planetas()
+fin

@@ -1,0 +1,39 @@
+# Un juego con teclado: usa las flechas para atrapar la estrella.
+ventana "Atrapa la estrella"
+marcador = texto "Puntos: 0"
+lienzo 400, 300, "noche"
+
+x = 200
+altura = 150
+estrella_x = 80
+estrella_y = 80
+puntos = 0
+
+funcion dibujar()
+  borrar_lienzo
+  circulo estrella_x, estrella_y, 10, "amarillo"
+  rectangulo x - 14, altura - 14, 28, 28, "turquesa"
+  si absoluto(x - estrella_x) < 24 y absoluto(altura - estrella_y) < 24
+    sumar 1 a puntos
+    estrella_x = azar(20, 380)
+    estrella_y = azar(20, 280)
+    cambiar marcador a "Puntos: {puntos}"
+  fin
+fin
+
+al presionar tecla "izquierda"
+  x = maximo(14, x - 14)
+fin
+al presionar tecla "derecha"
+  x = minimo(386, x + 14)
+fin
+al presionar tecla "arriba"
+  altura = maximo(14, altura - 14)
+fin
+al presionar tecla "abajo"
+  altura = minimo(286, altura + 14)
+fin
+
+cada cuadro
+  dibujar()
+fin

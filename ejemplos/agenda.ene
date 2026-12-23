@@ -1,0 +1,16 @@
+# Base de datos desde la consola: guardar, buscar, actualizar y borrar.
+crear tabla tareas con titulo_tarea texto, prioridad numero, lista logico
+
+guardar en tareas {titulo_tarea: "Estudiar matemática", prioridad: 3, lista: falso}
+guardar en tareas {titulo_tarea: "Regar las plantas", prioridad: 1, lista: falso}
+guardar en tareas {titulo_tarea: "Llamar a la abuela", prioridad: 2, lista: falso}
+
+actualizar tareas donde titulo_tarea contiene "plantas" con {lista: verdadero}
+
+mostrar "Pendientes, de la más urgente a la menos:"
+para cada t en buscar en tareas donde lista es falso ordenar por prioridad descendente
+  mostrar "  {t.prioridad}. {t.titulo_tarea}"
+fin
+
+borrar de tareas donde lista es verdadero
+mostrar "Quedan {contar en tareas} tareas."

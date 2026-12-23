@@ -1,0 +1,9 @@
+{
+  // Página pública de Eñe: solo archivos estáticos. Antes de publicar: node herramientas/preparar-web.mjs
+  "name": "lenguaje-ene",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./salida/web", "not_found_handling": "404-page" },
+  "routes": [{ "pattern": "lenguaje.capta.click", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

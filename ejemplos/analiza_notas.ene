@@ -1,0 +1,25 @@
+# Analiza las notas de un salón con una sola lista.
+notas = [
+  {nombre: "Ana", nota: 17},
+  {nombre: "Beto", nota: 9},
+  {nombre: "Carla", nota: 14},
+  {nombre: "Diego", nota: 20}
+]
+
+funcion aprobo(persona)
+  devolver persona.nota >= 11
+fin
+
+funcion solo_nota(persona)
+  devolver persona.nota
+fin
+
+aprobados = filtrar(notas, aprobo)
+valores = transformar(notas, solo_nota)
+
+mostrar "Aprobaron {longitud(aprobados)} de {longitud(notas)}"
+mostrar "Promedio: {redondear(promedio(valores), 1)}"
+
+para cada persona en invertir(ordenar_lista(notas, "nota"))
+  mostrar "{persona.nota}  {persona.nombre}"
+fin

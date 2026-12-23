@@ -1,0 +1,16 @@
+{
+  "tipos": [
+    { "id": "consola", "nombre": "Programas de consola", "sirve": "Practicar la lógica, hacer cálculos y automatizar tareas.", "permite": "Se traducen completos a Python y leen archivos desde tu computadora.",
+      "ejemplos": [["adivina_el_numero", "Adivina el número", "Un juego con pistas."], ["mascota_virtual", "Mascota virtual", "Moldes: objetos con datos y acciones."], ["analiza_notas", "Analiza notas", "Filtra, ordena y promedia una lista."]] },
+    { "id": "web", "nombre": "Aplicaciones web y de escritorio", "sirve": "Crear pantallas con botones, campos y listas.", "permite": "Se exportan como un solo archivo que abre en Windows, Linux y Mac, sin instalar nada.",
+      "ejemplos": [["lista_de_compras", "Lista de compras", "Escribe, agrega y marca."], ["juego_de_preguntas", "Juego de preguntas", "Opciones, turnos y puntaje."]] },
+    { "id": "datos", "nombre": "Bases de datos", "sirve": "Guardar información y encontrarla después.", "permite": "Usa SQLite, archivos JSON o la memoria con las mismas palabras. Siempre puedes ver el SQL equivalente.",
+      "ejemplos": [["tienda", "Mi tienda", "Pantalla, base de datos, tabla y gráfico."], ["agenda", "Agenda de tareas", "Guardar, buscar, actualizar y borrar."]] },
+    { "id": "dibujo", "nombre": "Dibujo y juegos 2D", "sirve": "Aprender geometría jugando y crear juegos simples.", "permite": "Responde al teclado y anima cuadro por cuadro.",
+      "ejemplos": [["flor", "Flor de cuadrados", "El lápiz avanza y gira."], ["atrapa_la_estrella", "Atrapa la estrella", "Un juego con las flechas."]] },
+    { "id": "3d", "nombre": "Mundos 3D", "sirve": "Construir escenas y objetos con formas simples.", "permite": "Exporta a Blender (Python), OBJ y STL para imprimir en 3D.",
+      "ejemplos": [["sistema_solar", "Sistema solar", "Planetas en movimiento."], ["robot", "Robot", "Un modelo listo para exportar."], ["ciudad", "Ciudad al azar", "Ciclos dentro de ciclos."]] },
+    { "id": "conexion", "nombre": "Conexiones: IA, internet y otros lenguajes", "sirve": "Conversar con servicios y programas que ya existen.", "permite": "Consulta IA, trae datos de una API y mezcla Python o JavaScript.",
+      "ejemplos": [["asistente", "Asistente con IA", "Necesita una IA conectada."], ["clima", "Clima de hoy", "Datos reales desde internet."], ["carrera_de_la_maquina", "Hasta la máquina", "Funciones que bajan a WebAssembly."], ["tres_idiomas", "Tres idiomas", "Eñe, Python y JavaScript. Solo en la consola."]] }
+  ]
+}

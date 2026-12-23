@@ -1,0 +1,16 @@
+{
+  "name": "lenguaje-ene",
+  "version": "0.1.0",
+  "description": "Eñe: un lenguaje de programación en español",
+  "type": "module",
+  "private": true,
+  "bin": { "ene": "consola/ene.mjs" },
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "encender": "node consola/ene.mjs portal encender",
+    "apagar": "node consola/ene.mjs portal apagar",
+    "consola": "node consola/ene.mjs",
+    "probar": "node --test pruebas/*.prueba.mjs",
+    "publicar": "node herramientas/preparar-web.mjs && npx wrangler deploy"
+  }
+}

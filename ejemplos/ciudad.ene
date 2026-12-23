@@ -1,0 +1,13 @@
+# Una ciudad distinta cada vez: el azar decide la altura de los edificios.
+escena "azul claro"
+camara 11, 9, 13
+piso 16, "gris"
+colores = ["arena", "coral", "celeste", "blanco", "dorado"]
+
+para calle desde -3 hasta 3
+  para cuadra desde -3 hasta 3
+    altura = azar(8, 42) / 10
+    edificio = caja 1.3, altura, 1.3, elegir(colores)
+    mover edificio, calle * 2.1, altura / 2, cuadra * 2.1
+  fin
+fin

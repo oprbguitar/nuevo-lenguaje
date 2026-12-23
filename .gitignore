@@ -1,0 +1,8 @@
+node_modules/
+salida/
+.wrangler/
+datos/
+config/ia.json
+.portal.json
+*.db
+.claude/

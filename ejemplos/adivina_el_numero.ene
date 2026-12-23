@@ -1,0 +1,20 @@
+# Adivina el número: la computadora piensa uno y te da pistas.
+secreto = azar(1, 50)
+intentos = 0
+gano = falso
+
+mostrar "Pensé un número del 1 al 50. ¿Lo adivinas?"
+
+mientras no gano
+  numero = preguntar_numero "Tu número:"
+  sumar 1 a intentos
+  si numero es secreto
+    gano = verdadero
+  sino si numero < secreto
+    mostrar "Más alto"
+  sino
+    mostrar "Más bajo"
+  fin
+fin
+
+mostrar "¡Lo lograste en {intentos} intentos!"
